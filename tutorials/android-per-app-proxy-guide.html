@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android 分应用代理教程：让国内银行与外卖 App 彻底直连 | 速机场知识库</title>
+  <meta name="description" content="Android 分应用代理教程：让国内银行与外卖 App 彻底直连。适用平台：Android，难度：进阶配置，预计耗时 约 5 分钟，按步骤操作即可稳定完成配置。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujichang.blog/tutorials/android-per-app-proxy-guide.html">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="速机场知识库">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Android 分应用代理教程：让国内银行与外卖 App 彻底直连 | 速机场知识库">
+  <meta property="og:description" content="Android 分应用代理教程：让国内银行与外卖 App 彻底直连。适用平台：Android，难度：进阶配置，预计耗时 约 5 分钟，按步骤操作即可稳定完成配置。">
+  <meta property="og:url" content="https://sujichang.blog/tutorials/android-per-app-proxy-guide.html">
+  <meta property="og:image" content="https://sujichang.blog/images/cat-tutorial-setup.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Android 分应用代理教程：让国内银行与外卖 App 彻底直连 | 速机场知识库">
+  <meta name="twitter:description" content="Android 分应用代理教程：让国内银行与外卖 App 彻底直连。适用平台：Android，难度：进阶配置，预计耗时 约 5 分钟，按步骤操作即可稳定完成配置。">
+  <meta name="twitter:image" content="https://sujichang.blog/images/cat-tutorial-setup.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sujichang.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://sujichang.blog/tutorials/index.html"},{"@type":"ListItem","position":3,"name":"Android 分应用代理教程：让国内银行与外卖 App 彻底直连","item":"https://sujichang.blog/tutorials/android-per-app-proxy-guide.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Android 分应用代理教程：让国内银行与外卖 App 彻底直连","description":"Android 分应用代理教程：让国内银行与外卖 App 彻底直连。适用平台：Android，难度：进阶配置，预计耗时 约 5 分钟，按步骤操作即可稳定完成配置。","url":"https://sujichang.blog/tutorials/android-per-app-proxy-guide.html","datePublished":"2026-12-16","dateModified":"2026-12-24","inLanguage":"zh-CN","author":{"@type":"Organization","name":"速机场知识库编辑组","url":"https://sujichang.blog"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文内容</a>
+<div class="app-shell">
+<aside class="app-sidebar" aria-label="站点侧边主导航" data-sidebar>
+  <a class="sidebar-brand" href="../index.html">
+    <span class="brand-emblem" aria-hidden="true">SJ</span>
+    <span><span class="brand-title">速机场知识库</span><span class="brand-domain">sujichang.blog</span></span>
+  </a>
+  <form class="sidebar-search" action="../search.html" method="get" role="search">
+    <label class="sr-only" for="side-search">搜索知识库</label>
+    <input id="side-search" name="q" type="search" placeholder="搜索品牌、教程或文章...">
+  </form>
+  <nav aria-label="栏目目录">
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">核心知识库</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../index.html">首页总览</a></li>
+        <li><a href="../wiki/index.html">知识库与百科</a></li>
+        <li><a href="../recommend/index.html">首选机场推荐</a></li>
+        <li><a href="../ranking/index.html">机场排行 (16强)</a></li>
+        <li><a href="../reviews/index.html">机场测评 (16家)</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">教程与归档</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../tutorials/index.html" aria-current="page">使用教程 (30篇)</a></li>
+        <li><a href="../blog/index.html">博客文章 (100篇)</a></li>
+        <li><a href="../categories/index.html">分类归档</a></li>
+        <li><a href="../search.html">站内搜索</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">站点信息</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../about.html">关于本站</a></li>
+        <li><a href="../contact.html">联系与勘误</a></li>
+        <li><a href="../privacy.html">隐私说明</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div>16 品牌 · 100 文章 · 30 教程</div>
+    <div>核验更新：2026-12-24</div>
+  </div>
+</aside>
+<div class="sidebar-backdrop" data-sidebar-backdrop></div>
+<div class="app-main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-trigger" aria-label="展开或收起侧边导航" aria-expanded="false" data-sidebar-toggle>☰</button>
+      <span class="topbar-crumb">使用教程 › Android</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-warm" data-contact-open>联络我们</button>
+      <a class="btn btn-outline" href="../search.html">站内搜索</a>
+      <a class="btn btn-primary" href="../recommend/index.html">首选机场推荐</a>
+    </div>
+  </header>
+  <main id="main-content" class="stage-wrap">
+
+<nav class="breadcrumb" aria-label="面包屑导航" style="margin-bottom:0.85rem;"><ol>
+  <li><a href="../index.html">首页</a></li>
+  <li><a href="index.html">使用教程</a></li>
+  <li><span aria-current="page">Android 分应用代理教程：让国内银行与外卖 App 彻底直连</span></li>
+</ol></nav>
+<div class="article-grid">
+  <article class="article-paper">
+    <header class="article-header">
+      <div class="feed-meta">
+        <a href="index.html" class="badge badge--accent">教程 #22</a>
+        <span class="badge">Android</span>
+        <span class="badge badge--warm">进阶配置</span>
+      </div>
+      <h1>Android 分应用代理教程：让国内银行与外卖 App 彻底直连</h1>
+      <div class="article-meta-bar">
+        <span>适用平台：Android</span>
+        <span>预计耗时：约 5 分钟</span>
+        <span>最后更新：<time datetime="2026-12-24">2026-12-24</time></span>
+      </div>
+    </header>
+    <section class="tldr-box" aria-label="教程摘要">
+      <p class="tldr-box__title">操作概览</p>
+      <p>本教程面向 Android 用户，围绕「Android 分应用代理教程：让国内银行与外卖 App 彻底直连」提供清晰的分步操作清单、规则分流要点及常见报错排查方法，预计 约 5 分钟 完成。</p>
+    </section>
+    <div class="prose">
+      <h2 id="prep">一、配置前准备</h2>
+      <ul>
+        <li>确认设备系统时间已开启「自动同步」，避免 TLS/Trojan/VLESS 握手失败。</li>
+        <li>关闭其他同时运行的代理扩展或网络加速软件，防止本地端口冲突。</li>
+        <li>若尚未挑选合适服务，可先查看<a href="../ranking/index.html">16 品牌综合排行</a>或<a href="../recommend/index.html">首选机场推荐</a>。</li>
+      </ul>
+      <h2 id="steps">二、详细操作步骤</h2>
+      <ol>
+        <li><strong>准备客户端与有效订阅</strong>：从官方渠道下载对应 <strong>Android</strong> 平台的最新客户端，并准备好从<a href="../recommend/index.html">首选机场推荐</a>中选定服务商获取的订阅链接。</li>
+        <li><strong>导入订阅配置并刷新</strong>：打开客户端配置页粘贴订阅 URL，点击拉取更新，确认节点列表与地区分组成功加载。</li>
+        <li><strong>启用规则模式与延迟测速</strong>：将代理模式切换为 <strong>Rule（规则模式）</strong>，优先选择 1x 倍率且延迟稳定的近邻节点（如香港、日本、新加坡）。</li>
+        <li><strong>验证连接与分流生效</strong>：分别打开国内常规站点与海外目标页面，确认国内直连流畅、海外访问稳定；如遇异常按下方排障清单检查。</li>
+      </ol>
+      <h2 id="verify">三、验证与常见问题排查</h2>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>常见现象</th><th>高频原因</th><th>建议处理方式</th></tr></thead>
+        <tbody>
+          <tr><td>订阅拉取失败</td><td>链接复制不完整或当前网络屏蔽订阅域</td><td>核对完整链接，尝试切换手机热点或备用订阅域</td></tr>
+          <tr><td>国内网站变慢</td><td>误开启全局模式（Global）</td><td>切回规则模式（Rule）并更新规则集</td></tr>
+          <tr><td>节点有延迟但打不开网页</td><td>系统时间偏差、DNS 异常或代理插件冲突</td><td>校准时间、关闭浏览器多余插件并参考<a href="routing-rules-and-dns-troubleshooting.html">DNS 排查指南</a></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <footer class="article-footer">
+      <p class="source-note">本教程核验于 2026-12-24，适用于 Android 常见维护中客户端版本。</p>
+    </footer>
+
+<!-- INTERLINK_BLOCK_START -->
+<section class="interlink-strip" aria-label="站内核心栏目与热门品牌内链">
+  <p class="interlink-strip__title">站内快捷直达（热门内链导航）</p>
+  <div class="interlink-strip__links">
+    <a href="../recommend/index.html">首选机场推荐</a>
+    <a href="../ranking/index.html">16 品牌完整排行</a>
+    <a href="../reviews/breezenet.html">#1 微风网络</a>
+    <a href="../reviews/flyv.html">飞V 不限时流量包</a>
+    <a href="../reviews/ttyjsq.html">跳跳鱼不限流量永久6折</a>
+    <a href="../wiki/what-is-airport-node.html">机场节点百科</a>
+    <a href="../tutorials/index.html">30 篇客户端教程</a>
+    <a href="../blog/index.html">100 篇博客文章</a>
+    <a href="index.html">返回使用教程列表</a>
+  </div>
+</section>
+<nav class="pager-nav" aria-label="上一篇与下一篇文章导航">
+  <a class="pager-card pager-card--prev" href="android-lan-share-proxy-guide.html" rel="prev">
+    <span class="pager-label">← 上一篇（使用教程）</span>
+    <span class="pager-title">Android 手机开启局域网代理共享给平板、电脑或游戏机教程</span>
+  </a>
+  <a class="pager-card pager-card--next" href="android-v2rayng-setup-guide.html" rel="next">
+    <span class="pager-label">下一篇（使用教程） →</span>
+    <span class="pager-title">Android v2rayNG 订阅导入、测速与路由分流基础配置教程</span>
+  </a>
+</nav>
+<!-- INTERLINK_BLOCK_END -->
+</article>
+  <aside class="rail" aria-label="教程目录与档案">
+    <nav class="rail-card" aria-label="本文目录">
+      <h2 class="rail-title">本文目录</h2>
+      <ul class="toc-list">
+        <li><a href="#prep">一、配置前准备</a></li>
+        <li><a href="#steps">二、详细操作步骤</a></li>
+        <li><a href="#verify">三、验证与常见问题排查</a></li>
+      </ul>
+    </nav>
+    <section class="rail-card">
+      <h2 class="rail-title">教程信息</h2>
+      <dl class="meta-dl">
+        <div><dt>适用平台</dt><dd>Android</dd></div>
+        <div><dt>操作难度</dt><dd>进阶配置</dd></div>
+        <div><dt>预计耗时</dt><dd>约 5 分钟</dd></div>
+      </dl>
+    </section>
+  </aside>
+</div>
+<section class="block" style="margin-top:2rem;">
+  <div class="block-head"><h2 class="block-title">延伸客户端教程</h2><a class="block-link" href="index.html">全部 30 篇教程 →</a></div>
+  <div class="grid-2">
+    <article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">Android</span><span class="badge">进阶配置</span></div>
+      <h3 class="card-title"><a href="android-hysteria2-mobile-setup.html">Android 移动网络下启用 Hysteria2 节点提升弱网体验教程</a></h3>
+      <p class="card-desc">Android 移动网络下启用 Hysteria2 节点提升弱网体验教程。适用平台：Android，难度：进阶配置，预计耗时 约 6 分钟，按步骤操作即可稳定完成配置。</p>
+      <div class="card-footer"><span>约 6 分钟</span><a href="android-hysteria2-mobile-setup.html">查看步骤 →</a></div>
+    </div></article>
+<article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">Android</span><span class="badge">进阶配置</span></div>
+      <h3 class="card-title"><a href="android-lan-share-proxy-guide.html">Android 手机开启局域网代理共享给平板、电脑或游戏机教程</a></h3>
+      <p class="card-desc">Android 手机开启局域网代理共享给平板、电脑或游戏机教程。适用平台：Android，难度：进阶配置，预计耗时 约 7 分钟，按步骤操作即可稳定完成配置。</p>
+      <div class="card-footer"><span>约 7 分钟</span><a href="android-lan-share-proxy-guide.html">查看步骤 →</a></div>
+    </div></article>
+<article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">全平台通用</span><span class="badge">进阶配置</span></div>
+      <h3 class="card-title"><a href="dual-subscription-failover-setup.html">主备双机场订阅一键切换配置教程（主力专线 + 备用流量包）</a></h3>
+      <p class="card-desc">主备双机场订阅一键切换配置教程（主力专线 + 备用流量包）。适用平台：全平台通用，难度：进阶配置，预计耗时 约 8 分钟，按步骤操作即可稳定完成配置。</p>
+      <div class="card-footer"><span>约 8 分钟</span><a href="dual-subscription-failover-setup.html">查看步骤 →</a></div>
+    </div></article>
+<article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">Windows</span><span class="badge">进阶配置</span></div>
+      <h3 class="card-title"><a href="win-powershell-git-proxy-setup.html">Windows PowerShell、CMD 与 Git 命令行走代理配置教程</a></h3>
+      <p class="card-desc">Windows PowerShell、CMD 与 Git 命令行走代理配置教程。适用平台：Windows，难度：进阶配置，预计耗时 约 6 分钟，按步骤操作即可稳定完成配置。</p>
+      <div class="card-footer"><span>约 6 分钟</span><a href="win-powershell-git-proxy-setup.html">查看步骤 →</a></div>
+    </div></article>
+  </div>
+</section>
+  </main>
+  <footer class="stage-footer">
+    <div class="stage-footer-inner">
+      <span>© 2026 速机场知识库 (sujichang.blog) · 机场节点知识库，内容仅供网络技术科普与理性选型参考。</span>
+      <div class="stage-footer-links">
+        <a href="../about.html">关于本站</a>
+        <a href="../contact.html">联系与勘误</a>
+        <a href="../privacy.html">隐私说明</a>
+        <a href="../sitemap.xml">站点地图</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f0fdfa"/>
+  <rect x="44" y="44" width="712" height="362" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <text x="80" y="102" fill="#134e4a" font-family="sans-serif" font-size="26" font-weight="700">客户端使用教程</text>
+  <text x="80" y="134" fill="#475569" font-family="sans-serif" font-size="15">Windows · macOS · iOS · Android 订阅导入与规则分流</text>
+  <rect x="80" y="180" width="190" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="175" y="232" text-anchor="middle" fill="#0f766e" font-family="sans-serif" font-size="18" font-weight="700">步骤 01</text>
+  <text x="175" y="264" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="14">复制订阅链接</text>
+  <rect x="305" y="180" width="190" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="232" text-anchor="middle" fill="#0f766e" font-family="sans-serif" font-size="18" font-weight="700">步骤 02</text>
+  <text x="400" y="264" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="14">导入并更新配置</text>
+  <rect x="530" y="180" width="190" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="625" y="232" text-anchor="middle" fill="#0f766e" font-family="sans-serif" font-size="18" font-weight="700">步骤 03</text>
+  <text x="625" y="264" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="14">开启规则分流</text>
+</svg>

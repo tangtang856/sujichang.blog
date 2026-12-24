@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>什么是机场节点？订阅链接、流量倍率与延迟指标百科 | 速机场知识库</title>
+  <meta name="description" content="系统解释机场节点、订阅链接、节点倍率、延迟与丢包等基础术语，帮助新手在浏览首选机场推荐前建立清晰的判断框架。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujichang.blog/wiki/what-is-airport-node.html">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="速机场知识库">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="什么是机场节点？订阅链接、流量倍率与延迟指标百科 | 速机场知识库">
+  <meta property="og:description" content="系统解释机场节点、订阅链接、节点倍率、延迟与丢包等基础术语，帮助新手在浏览首选机场推荐前建立清晰的判断框架。">
+  <meta property="og:url" content="https://sujichang.blog/wiki/what-is-airport-node.html">
+  <meta property="og:image" content="https://sujichang.blog/images/wiki-node-metrics.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="什么是机场节点？订阅链接、流量倍率与延迟指标百科 | 速机场知识库">
+  <meta name="twitter:description" content="系统解释机场节点、订阅链接、节点倍率、延迟与丢包等基础术语，帮助新手在浏览首选机场推荐前建立清晰的判断框架。">
+  <meta name="twitter:image" content="https://sujichang.blog/images/wiki-node-metrics.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sujichang.blog/"},{"@type":"ListItem","position":2,"name":"知识库与百科条目","item":"https://sujichang.blog/wiki/index.html"},{"@type":"ListItem","position":3,"name":"什么是机场节点：订阅机制、倍率与常见指标全解析","item":"https://sujichang.blog/wiki/what-is-airport-node.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"什么是机场节点：订阅机制、倍率与常见指标全解析","description":"系统解释机场节点、订阅链接、节点倍率、延迟与丢包等基础术语，帮助新手在浏览首选机场推荐前建立清晰的判断框架。","url":"https://sujichang.blog/wiki/what-is-airport-node.html","datePublished":"2026-10-12","dateModified":"2026-12-20","inLanguage":"zh-CN","articleSection":"基础概念","keywords":"机场节点, 订阅链接, 流量倍率, 新手入门","author":{"@type":"Organization","name":"速机场知识库编辑组","url":"https://sujichang.blog"},"publisher":{"@type":"Organization","name":"速机场知识库","url":"https://sujichang.blog"},"image":"https://sujichang.blog/images/wiki-node-metrics.svg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"机场节点","description":"机场节点通常指通过统一订阅链接下发的多地区代理服务器集合；评估其可用性时，应重点关注晚高峰连通率、真实吞吐速度、流量倍率以及客户端协议兼容性，而非仅看面板标注的理论带宽。","url":"https://sujichang.blog/wiki/what-is-airport-node.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"节点延迟（Ping 值）越低，实际打开网页就一定越快吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。延迟仅反映数据包往返时间，而网页加载和视频播放还受出口带宽、晚高峰拥堵和丢包率影响。高丢包率下即使延迟很低也会出现明显卡顿。"}},{"@type":"Question","name":"什么是节点流量倍率？","acceptedAnswer":{"@type":"Answer","text":"倍率是指消耗 1GB 实际流量时按多少倍从套餐额度中扣除。例如 1x 表示按实际扣除，2x 表示双倍计费，常见于高成本专线或特殊解锁节点。"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文内容</a>
+<div class="app-shell">
+<aside class="app-sidebar" aria-label="站点侧边主导航" data-sidebar>
+  <a class="sidebar-brand" href="../index.html">
+    <span class="brand-emblem" aria-hidden="true">SJ</span>
+    <span>
+      <span class="brand-title">速机场知识库</span>
+      <span class="brand-domain">sujichang.blog</span>
+    </span>
+  </a>
+  <form class="sidebar-search" action="../search.html" method="get" role="search">
+    <label class="sr-only" for="side-search">搜索知识库</label>
+    <input id="side-search" name="q" type="search" placeholder="快速搜索百科与测评...">
+  </form>
+  <nav aria-label="栏目目录">
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">核心知识库</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../index.html">首页总览</a></li>
+        <li><a href="../wiki/index.html" aria-current="page">知识库与百科</a></li>
+        <li><a href="../recommend/index.html">首选机场推荐</a></li>
+        <li><a href="../ranking/index.html">机场排行</a></li>
+        <li><a href="../reviews/index.html">机场测评</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">教程与归档</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../tutorials/index.html">使用教程</a></li>
+        <li><a href="../blog/index.html">博客文章</a></li>
+        <li><a href="../categories/index.html">分类归档</a></li>
+        <li><a href="../search.html">站内搜索</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">站点信息</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../about.html">关于本站</a></li>
+        <li><a href="../contact.html">联系与勘误</a></li>
+        <li><a href="../privacy.html">隐私说明</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div>核验更新：2026-12-24</div>
+    <div>纯 HTML + 原生 CSS · 秒开直访</div>
+  </div>
+</aside>
+<div class="sidebar-backdrop" data-sidebar-backdrop></div>
+<div class="app-main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-trigger" aria-label="展开或收起侧边导航" aria-expanded="false" data-sidebar-toggle>☰</button>
+      <span class="topbar-crumb">知识库 › 基础概念</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-warm" data-contact-open>联络我们</button>
+      <a class="btn btn-outline" href="../search.html">站内搜索</a>
+      <a class="btn btn-primary" href="../recommend/index.html">首选机场推荐</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="stage-wrap">
+
+<nav class="breadcrumb" aria-label="面包屑导航" style="margin-bottom:0.85rem;"><ol>
+  <li><a href="../index.html">首页</a></li>
+  <li><a href="index.html">知识库与百科条目</a></li>
+  <li><span aria-current="page">什么是机场节点：订阅机制、倍率与常见指标全解析</span></li>
+</ol></nav>
+
+<div class="article-grid">
+  <article class="article-paper">
+    <header class="article-header">
+      <div class="feed-meta">
+        <a href="index.html" class="badge badge--accent">知识库</a>
+        <a href="../categories/basic-concepts.html" class="badge">基础概念</a>
+        <span class="badge">入门</span>
+        
+      </div>
+      <h1>什么是机场节点：订阅机制、倍率与常见指标全解析</h1>
+      <div class="article-meta-bar">
+        <span>发布：<time datetime="2026-10-12">2026-10-12</time></span>
+        <span>最后更新：<time datetime="2026-12-20">2026-12-20</time></span>
+        <span>信息核验：<time datetime="2026-12-20">2026-12-20</time></span>
+      </div>
+    </header>
+
+    <section class="tldr-box" aria-label="核心摘要">
+      <p class="tldr-box__title">核心要点（快速阅读）</p>
+      <p>机场节点通常指通过统一订阅链接下发的多地区代理服务器集合；评估其可用性时，应重点关注晚高峰连通率、真实吞吐速度、流量倍率以及客户端协议兼容性，而非仅看面板标注的理论带宽。</p>
+    </section>
+
+    <figure class="article-cover">
+      <img src="../images/wiki-node-metrics.svg" alt="机场节点基础概念、线路架构与传输协议关系图" width="800" height="450" decoding="async">
+      <figcaption>图 1：理解机场节点需同时关注基础指标、线路类型与传输协议三个层面</figcaption>
+    </figure>
+
+    
+
+    <div class="prose">
+      <h2 id="meaning">机场与节点的基本含义</h2>
+      <p>在日常网络科普语境中，「机场」通常指提供多地区代理节点接入与订阅管理的服务平台，而「节点」则是具体承载流量转发的服务器入口与落地组合。用户无需手动逐条填写服务器地址和端口，只需将平台提供的<strong>订阅链接</strong>导入客户端，即可自动同步所有可用节点与分流规则。</p>
+      <p>对于刚接触相关概念的读者，在查看<a href="../recommend/scenario-selection-guide.html">首选机场推荐指南</a>之前，先弄清订阅、倍率与线路架构三类基础词条，能有效降低选型误差。</p>
+
+      <h2 id="metrics">必须读懂的四个核心指标</h2>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>指标名称</th><th>含义说明</th><th>普通读者关注重点</th></tr></thead>
+        <tbody>
+          <tr><td>延迟（Latency）</td><td>本地到目标节点往返耗时（ms）</td><td>亚太近邻地区通常在 40–120ms，重点看波动幅度而非单次极值</td></tr>
+          <tr><td>丢包率（Packet Loss）</td><td>传输中未能成功到达的数据包比例</td><td>丢包率高于 3% 时，会议与视频会明显卡顿</td></tr>
+          <tr><td>流量倍率（Multiplier）</td><td>节点计费系数（如 0.5x、1x、2x）</td><td>关注主力常用地区是否为 1x，避免隐藏高倍率消耗套餐</td></tr>
+          <tr><td>设备数与并发限制</td><td>允许同时在线的终端数量或 IP 数</td><td>多设备用户应提前确认是否限制同时在线 IP</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="subscription">订阅链接如何工作</h2>
+      <p>订阅链接本质上是一个返回结构化节点配置（常见为 YAML、Base64 或 sing-box JSON）的 HTTPS 地址。当你点击客户端中的「更新订阅」时，客户端会拉取最新节点列表与规则集。</p>
+      <ul>
+        <li><strong>优点</strong>：节点更换端口或新增地区时，用户只需一键刷新即可同步。</li>
+        <li><strong>注意</strong>：订阅链接包含个人鉴权信息，切勿在公开论坛或截图里直接暴露；如不慎泄露，应及时在服务后台重置订阅地址。</li>
+      </ul>
+
+      <h2 id="further">延伸阅读</h2>
+      <ul>
+        <li>深入了解传输链路差异：<a href="transit-vs-iplc-iepl.html">直连、BGP 中转与 IPLC/IEPL 专线有什么区别</a></li>
+        <li>了解常见客户端协议：<a href="proxy-protocols-comparison.html">主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2</a></li>
+        <li>进入实操配置：<a href="../tutorials/client-subscription-setup.html">多平台客户端订阅导入与快速上手教程</a></li>
+      </ul>
+    </div>
+
+    <section style="margin-top:2rem;" aria-labelledby="article-faq-title">
+        <h2 id="article-faq-title" class="block-title" style="margin-bottom:0.85rem;">常见问题（FAQ）</h2>
+        <div class="faq-list"><details class="faq-item" open><summary>节点延迟（Ping 值）越低，实际打开网页就一定越快吗？</summary><p>不一定。延迟仅反映数据包往返时间，而网页加载和视频播放还受出口带宽、晚高峰拥堵和丢包率影响。高丢包率下即使延迟很低也会出现明显卡顿。</p></details><details class="faq-item" open><summary>什么是节点流量倍率？</summary><p>倍率是指消耗 1GB 实际流量时按多少倍从套餐额度中扣除。例如 1x 表示按实际扣除，2x 表示双倍计费，常见于高成本专线或特殊解锁节点。</p></details></div>
+      </section>
+
+    <footer class="article-footer">
+      <div class="chip-list" aria-label="文章标签">
+        <a class="chip" href="../search.html?q=%E6%9C%BA%E5%9C%BA%E8%8A%82%E7%82%B9">#机场节点</a>
+<a class="chip" href="../search.html?q=%E8%AE%A2%E9%98%85%E9%93%BE%E6%8E%A5">#订阅链接</a>
+<a class="chip" href="../search.html?q=%E6%B5%81%E9%87%8F%E5%80%8D%E7%8E%87">#流量倍率</a>
+<a class="chip" href="../search.html?q=%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8">#新手入门</a>
+      </div>
+      <p class="source-note">信息来源与维护说明：速机场知识库基础术语编委会整理。若发现参数变动或表述偏差，欢迎通过<a href="../contact.html">联系与勘误页</a>反馈。</p>
+    </footer>
+
+<!-- INTERLINK_BLOCK_START -->
+<section class="interlink-strip" aria-label="站内核心栏目与热门品牌内链">
+  <p class="interlink-strip__title">站内快捷直达（热门内链导航）</p>
+  <div class="interlink-strip__links">
+    <a href="../recommend/index.html">首选机场推荐</a>
+    <a href="../ranking/index.html">16 品牌完整排行</a>
+    <a href="../reviews/breezenet.html">#1 微风网络</a>
+    <a href="../reviews/flyv.html">飞V 不限时流量包</a>
+    <a href="../reviews/ttyjsq.html">跳跳鱼不限流量永久6折</a>
+    <a href="../wiki/what-is-airport-node.html">机场节点百科</a>
+    <a href="../tutorials/index.html">30 篇客户端教程</a>
+    <a href="../blog/index.html">100 篇博客文章</a>
+    <a href="index.html">返回知识库百科列表</a>
+  </div>
+</section>
+<nav class="pager-nav" aria-label="上一篇与下一篇文章导航">
+  <a class="pager-card pager-card--prev" href="transit-vs-iplc-iepl.html" rel="prev">
+    <span class="pager-label">← 上一篇（知识库百科）</span>
+    <span class="pager-title">直连、BGP 中转与 IPLC/IEPL 专线有什么区别</span>
+  </a>
+  <a class="pager-card pager-card--next" href="proxy-protocols-comparison.html" rel="next">
+    <span class="pager-label">下一篇（知识库百科） →</span>
+    <span class="pager-title">主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2</span>
+  </a>
+</nav>
+<!-- INTERLINK_BLOCK_END -->
+</article>
+
+  <aside class="rail" aria-label="本文目录与档案">
+    <nav class="rail-card" aria-label="本文目录">
+      <h2 class="rail-title">本文目录</h2>
+      <ul class="toc-list">
+        <li><a href="#meaning">机场与节点的基本含义</a></li>
+<li><a href="#metrics">必须读懂的四个核心指标</a></li>
+<li><a href="#subscription">订阅链接如何工作</a></li>
+<li><a href="#further">延伸阅读</a></li>
+      </ul>
+    </nav>
+    <section class="rail-card">
+      <h2 class="rail-title">条目档案</h2>
+      <dl class="meta-dl">
+        <div><dt>所属栏目</dt><dd><a href="index.html">知识库与百科条目</a></dd></div>
+        <div><dt>主题分类</dt><dd><a href="../categories/basic-concepts.html">基础概念</a></dd></div>
+        <div><dt>百科词条</dt><dd>机场节点</dd></div>
+        
+      </dl>
+    </section>
+  </aside>
+</div>
+
+<section class="block" style="margin-top:2.25rem;" aria-labelledby="related-heading">
+  <div class="block-head"><h2 id="related-heading" class="block-title">相关条目与延伸阅读</h2></div>
+  <div class="grid-2">
+    <article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">知识库</span><span class="badge">线路架构</span></div>
+      <h3 class="card-title"><a href="../wiki/transit-vs-iplc-iepl.html">直连、BGP 中转与 IPLC/IEPL 专线有什么区别</a></h3>
+      <p class="card-desc">对比公网直连、BGP 中转和 IPLC/IEPL 专线的传输路径、晚高峰稳定性与成本结构，帮助你理性评估各类机场套餐。</p>
+      <div class="card-footer"><time datetime="2026-12-21">更新于 2026-12-21</time><a href="../wiki/transit-vs-iplc-iepl.html">查看详情 →</a></div>
+    </div></article>
+<article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">知识库</span><span class="badge">传输协议</span></div>
+      <h3 class="card-title"><a href="../wiki/proxy-protocols-comparison.html">主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2</a></h3>
+      <p class="card-desc">面向普通读者介绍 Shadowsocks、Trojan、VLESS 与 Hysteria2 四种常见代理协议的特点、客户端兼容性与适用网络环境。</p>
+      <div class="card-footer"><time datetime="2026-12-19">更新于 2026-12-19</time><a href="../wiki/proxy-protocols-comparison.html">查看详情 →</a></div>
+    </div></article>
+<article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">使用教程</span><span class="badge">客户端教程</span></div>
+      <h3 class="card-title"><a href="../tutorials/client-subscription-setup.html">多平台客户端订阅导入与快速上手教程（桌面端与移动端通用）</a></h3>
+      <p class="card-desc">分步骤演示如何获取订阅链接、导入常见桌面端与移动端客户端、开启规则模式并验证连接是否正常工作。</p>
+      <div class="card-footer"><time datetime="2026-12-21">更新于 2026-12-21</time><a href="../tutorials/client-subscription-setup.html">查看详情 →</a></div>
+    </div></article>
+  </div>
+</section>
+  </main>
+
+  <footer class="stage-footer">
+    <div class="stage-footer-inner">
+      <span>© 2026 速机场知识库 (sujichang.blog) · 机场节点知识库，内容仅供网络技术科普与理性选型参考。</span>
+      <div class="stage-footer-links">
+        <a href="../about.html">关于本站</a>
+        <a href="../contact.html">联系与勘误</a>
+        <a href="../privacy.html">隐私说明</a>
+        <a href="../sitemap.xml">站点地图</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

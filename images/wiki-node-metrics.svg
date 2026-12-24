@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f6f4ef"/>
+  <rect x="36" y="36" width="728" height="378" rx="12" fill="#fffdf9" stroke="#e3dcd0" stroke-width="2"/>
+  <rect x="36" y="36" width="728" height="8" rx="4" fill="#0f766e"/>
+  <text x="68" y="96" fill="#18211f" font-family="sans-serif" font-size="24" font-weight="700">机场节点核心指标四象限</text>
+  <text x="68" y="124" fill="#6b7673" font-family="sans-serif" font-size="14">订阅链接下发 · 延迟 · 丢包率 · 流量倍率 · 并发设备数</text>
+  <rect x="68" y="156" width="316" height="104" rx="8" fill="#e6f4f1" stroke="#b7dfd7"/>
+  <text x="90" y="192" fill="#0f766e" font-family="sans-serif" font-size="16" font-weight="700">01 延迟 Latency (ms)</text>
+  <text x="90" y="220" fill="#3f4b48" font-family="sans-serif" font-size="13">亚太近邻 40–120ms，重点看晚高峰波动</text>
+  <text x="90" y="242" fill="#6b7673" font-family="sans-serif" font-size="12">避免只看单次 Ping 极值</text>
+  <rect x="416" y="156" width="316" height="104" rx="8" fill="#fdf2e3" stroke="#f3d2a2"/>
+  <text x="438" y="192" fill="#b45309" font-family="sans-serif" font-size="16" font-weight="700">02 丢包率 Packet Loss</text>
+  <text x="438" y="220" fill="#3f4b48" font-family="sans-serif" font-size="13">理想值 &lt; 1%，高于 3% 视频会议明显卡顿</text>
+  <text x="438" y="242" fill="#6b7673" font-family="sans-serif" font-size="12">决定连续观看与远程操作手感</text>
+  <rect x="68" y="280" width="316" height="104" rx="8" fill="#efeae0" stroke="#cfc5b4"/>
+  <text x="90" y="316" fill="#18211f" font-family="sans-serif" font-size="16" font-weight="700">03 流量倍率 Multiplier</text>
+  <text x="90" y="344" fill="#3f4b48" font-family="sans-serif" font-size="13">1x 按实扣除，2x 双倍消耗，核对主力地区</text>
+  <text x="90" y="366" fill="#6b7673" font-family="sans-serif" font-size="12">警惕隐藏高倍率消耗套餐</text>
+  <rect x="416" y="280" width="316" height="104" rx="8" fill="#131f1d"/>
+  <text x="438" y="316" fill="#5eead4" font-family="sans-serif" font-size="16" font-weight="700">04 订阅链接与并发数</text>
+  <text x="438" y="344" fill="#f2f5f3" font-family="sans-serif" font-size="13">HTTPS 一键同步全节点，切勿公开泄露</text>
+  <text x="438" y="366" fill="#9cb0ab" font-family="sans-serif" font-size="12">留意 3–8 台设备或单设备登录规则</text>
+</svg>

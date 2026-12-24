@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#eff6ff"/>
+  <rect x="44" y="44" width="712" height="362" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="80" y="102" fill="#1e3a8a" font-family="sans-serif" font-size="26" font-weight="700">知识库与百科条目</text>
+  <text x="80" y="134" fill="#475569" font-family="sans-serif" font-size="15">代理协议 · 中转与 IPLC/IEPL 专线 · 订阅与分流原理</text>
+  <rect x="80" y="176" width="180" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="170" y="220" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="18" font-weight="700">基础概念</text>
+  <text x="170" y="252" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="13">机场 / 节点 / 倍率</text>
+  <text x="170" y="278" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="13">延迟 / 丢包 / 抖动</text>
+  <rect x="310" y="176" width="180" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="220" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="18" font-weight="700">线路架构</text>
+  <text x="400" y="252" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="13">直连 / BGP 中转</text>
+  <text x="400" y="278" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="13">IPLC / IEPL 专线</text>
+  <rect x="540" y="176" width="180" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="630" y="220" text-anchor="middle" fill="#1d4ed8" font-family="sans-serif" font-size="18" font-weight="700">传输协议</text>
+  <text x="630" y="252" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="13">Shadowsocks / Trojan</text>
+  <text x="630" y="278" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="13">VLESS / Hysteria2</text>
+</svg>

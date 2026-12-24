@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f6f4ef"/>
+  <rect x="36" y="36" width="728" height="378" rx="12" fill="#fffdf9" stroke="#e3dcd0" stroke-width="2"/>
+  <rect x="36" y="36" width="728" height="8" rx="4" fill="#0f766e"/>
+  <text x="68" y="96" fill="#18211f" font-family="sans-serif" font-size="24" font-weight="700">晚高峰 20:00–23:00 稳定性观测基线</text>
+  <text x="68" y="124" fill="#6b7673" font-family="sans-serif" font-size="14">P95 延迟抖动 · 连续 30 分钟丢包率 · 多入口自动容灾</text>
+  <rect x="68" y="160" width="664" height="190" rx="8" fill="#131f1d"/>
+  <polyline points="100,295 195,288 290,292 385,284 480,289 575,282 695,286" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="100,255 195,230 290,268 385,195 480,248 575,188 695,240" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="100" y="330" fill="#5eead4" font-family="sans-serif" font-size="13">实线：优质专线 P95 延迟平稳低抖动</text>
+  <text x="410" y="330" fill="#f59e0b" font-family="sans-serif" font-size="13">虚线：拥堵直连晚高峰大幅抖动</text>
+  <text x="68" y="384" fill="#6b7673" font-family="sans-serif" font-size="13">核心结论：晚高峰连续低抖动远比白天单次千兆测速峰值更有参考价值</text>
+</svg>

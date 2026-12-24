@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f6f4ef"/>
+  <rect x="36" y="36" width="728" height="378" rx="12" fill="#fffdf9" stroke="#e3dcd0" stroke-width="2"/>
+  <rect x="36" y="36" width="728" height="8" rx="4" fill="#b45309"/>
+  <text x="68" y="96" fill="#18211f" font-family="sans-serif" font-size="24" font-weight="700">预算规划：主力月付 + 不限时容灾备用模型</text>
+  <text x="68" y="124" fill="#6b7673" font-family="sans-serif" font-size="14">科学拆分预算，兼顾晚高峰稳定性与全年零断流</text>
+  <rect x="68" y="164" width="440" height="190" rx="10" fill="#0f766e"/>
+  <text x="96" y="212" fill="#5eead4" font-family="sans-serif" font-size="14" font-weight="700">预算占比约 75% – 85%</text>
+  <text x="96" y="248" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">主力稳定月付套餐</text>
+  <text x="96" y="286" fill="#d6e2df" font-family="sans-serif" font-size="14">选择 IEPL/IPLC 专线或高防骨干月付</text>
+  <text x="96" y="314" fill="#d6e2df" font-family="sans-serif" font-size="14">日常高频办公、4K 视频与 AI 工具主力</text>
+
+  <rect x="530" y="164" width="202" height="190" rx="10" fill="#fdf2e3" stroke="#e6be8a" stroke-width="2"/>
+  <text x="550" y="212" fill="#b45309" font-family="sans-serif" font-size="14" font-weight="700">约 15% – 25%</text>
+  <text x="550" y="248" fill="#18211f" font-family="sans-serif" font-size="20" font-weight="700">不限时备用包</text>
+  <text x="550" y="284" fill="#3f4b48" font-family="sans-serif" font-size="13">永久不清零按量包</text>
+  <text x="550" y="310" fill="#3f4b48" font-family="sans-serif" font-size="13">主力维护一键接管</text>
+  <text x="550" y="336" fill="#b45309" font-family="sans-serif" font-size="12" font-weight="700">如飞V ¥29/200GB</text>
+</svg>

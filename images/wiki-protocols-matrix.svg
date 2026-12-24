@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f6f4ef"/>
+  <rect x="36" y="36" width="728" height="378" rx="12" fill="#fffdf9" stroke="#e3dcd0" stroke-width="2"/>
+  <rect x="36" y="36" width="728" height="8" rx="4" fill="#131f1d"/>
+  <text x="68" y="96" fill="#18211f" font-family="sans-serif" font-size="24" font-weight="700">四大主流代理传输协议特性矩阵</text>
+  <text x="68" y="124" fill="#6b7673" font-family="sans-serif" font-size="14">Shadowsocks · Trojan · VLESS · Hysteria2 底层机制与适用网络</text>
+
+  <rect x="68" y="160" width="152" height="214" rx="8" fill="#e6f4f1" stroke="#b7dfd7"/>
+  <text x="144" y="198" text-anchor="middle" fill="#0f766e" font-family="sans-serif" font-size="15" font-weight="700">Shadowsocks</text>
+  <text x="144" y="226" text-anchor="middle" fill="#3f4b48" font-family="sans-serif" font-size="12">TCP / UDP</text>
+  <text x="144" y="264" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="12">开销极低</text>
+  <text x="144" y="288" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="12">全平台通吃</text>
+  <text x="144" y="336" text-anchor="middle" fill="#0f766e" font-family="sans-serif" font-size="12" font-weight="700">适合专线主力</text>
+
+  <rect x="238" y="160" width="152" height="214" rx="8" fill="#efeae0" stroke="#cfc5b4"/>
+  <text x="314" y="198" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="15" font-weight="700">Trojan</text>
+  <text x="314" y="226" text-anchor="middle" fill="#3f4b48" font-family="sans-serif" font-size="12">TCP + TLS 443</text>
+  <text x="314" y="264" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="12">封装简洁规范</text>
+  <text x="314" y="288" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="12">兼容性极广</text>
+  <text x="314" y="336" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="12" font-weight="700">适合通用办公</text>
+
+  <rect x="408" y="160" width="152" height="214" rx="8" fill="#fdf2e3" stroke="#f3d2a2"/>
+  <text x="484" y="198" text-anchor="middle" fill="#b45309" font-family="sans-serif" font-size="15" font-weight="700">VLESS</text>
+  <text x="484" y="226" text-anchor="middle" fill="#3f4b48" font-family="sans-serif" font-size="12">轻量现代内核</text>
+  <text x="484" y="264" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="12">无冗余加密</text>
+  <text x="484" y="288" text-anchor="middle" fill="#18211f" font-family="sans-serif" font-size="12">移动端更省电</text>
+  <text x="484" y="336" text-anchor="middle" fill="#b45309" font-family="sans-serif" font-size="12" font-weight="700">适合现代客户端</text>
+
+  <rect x="578" y="160" width="154" height="214" rx="8" fill="#131f1d"/>
+  <text x="655" y="198" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="15" font-weight="700">Hysteria2</text>
+  <text x="655" y="226" text-anchor="middle" fill="#9cb0ab" font-family="sans-serif" font-size="12">QUIC / UDP</text>
+  <text x="655" y="264" text-anchor="middle" fill="#f2f5f3" font-family="sans-serif" font-size="12">弱网抗丢包强</text>
+  <text x="655" y="288" text-anchor="middle" fill="#f2f5f3" font-family="sans-serif" font-size="12">高吞吐恢复快</text>
+  <text x="655" y="336" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="12" font-weight="700">适合 5G 弱网</text>
+</svg>

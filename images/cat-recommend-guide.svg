@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#eef2ff"/>
+  <rect x="44" y="44" width="712" height="362" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <text x="80" y="102" fill="#1e3a8a" font-family="sans-serif" font-size="26" font-weight="700">首选机场推荐指南</text>
+  <text x="80" y="134" fill="#475569" font-family="sans-serif" font-size="15">按场景、预算与线路稳定性建立理性选型清单</text>
+  <rect x="80" y="176" width="640" height="52" rx="8" fill="#eff6ff"/>
+  <text x="104" y="208" fill="#1d4ed8" font-family="sans-serif" font-size="16" font-weight="700">办公与开发场景：优先晚高峰低丢包 + 多入口容灾</text>
+  <rect x="80" y="242" width="640" height="52" rx="8" fill="#f0fdfa"/>
+  <text x="104" y="274" fill="#0f766e" font-family="sans-serif" font-size="16" font-weight="700">流媒体与日常浏览：关注解锁状态与流量倍率透明度</text>
+  <rect x="80" y="308" width="640" height="52" rx="8" fill="#fffbeb"/>
+  <text x="104" y="340" fill="#b45309" font-family="sans-serif" font-size="16" font-weight="700">新手与轻量预算：建议先月付实测，避免盲目大额年付</text>
+</svg>

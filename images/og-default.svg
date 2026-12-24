@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity="0.14" stroke="#93c5fd" stroke-width="2" fill="none">
+    <circle cx="960" cy="180" r="140"/>
+    <circle cx="960" cy="180" r="220"/>
+    <line x1="760" y1="180" x2="1160" y2="180"/>
+    <line x1="960" y1="20" x2="960" y2="380"/>
+  </g>
+  <rect x="84" y="96" width="210" height="44" rx="22" fill="#2563eb"/>
+  <text x="189" y="125" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">sujichang.blog</text>
+  <text x="84" y="245" fill="#ffffff" font-family="sans-serif" font-size="64" font-weight="800">速机场知识库</text>
+  <text x="84" y="325" fill="#bfdbfe" font-family="sans-serif" font-size="34" font-weight="600">机场节点百科 · 首选机场推荐 · 排行与测评 · 使用教程</text>
+  <text x="84" y="420" fill="#cbd5e1" font-family="sans-serif" font-size="24">清晰、专业、可核验的机场节点知识库与理性选型参考</text>
+  <rect x="84" y="490" width="1032" height="2" fill="#334155"/>
+  <text x="84" y="540" fill="#94a3b8" font-family="sans-serif" font-size="20">协议解析 · 中转与专线架构 · 客户端配置 · 常见问题 FAQ</text>
+</svg>

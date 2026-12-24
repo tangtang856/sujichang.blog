@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadowsocks、Trojan、VLESS 与 Hysteria2 协议区别 | 速机场知识库</title>
+  <meta name="description" content="面向普通读者介绍 Shadowsocks、Trojan、VLESS 与 Hysteria2 四种常见代理协议的特点、客户端兼容性与适用网络环境。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujichang.blog/wiki/proxy-protocols-comparison.html">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="速机场知识库">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shadowsocks、Trojan、VLESS 与 Hysteria2 协议区别 | 速机场知识库">
+  <meta property="og:description" content="面向普通读者介绍 Shadowsocks、Trojan、VLESS 与 Hysteria2 四种常见代理协议的特点、客户端兼容性与适用网络环境。">
+  <meta property="og:url" content="https://sujichang.blog/wiki/proxy-protocols-comparison.html">
+  <meta property="og:image" content="https://sujichang.blog/images/wiki-protocols-matrix.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shadowsocks、Trojan、VLESS 与 Hysteria2 协议区别 | 速机场知识库">
+  <meta name="twitter:description" content="面向普通读者介绍 Shadowsocks、Trojan、VLESS 与 Hysteria2 四种常见代理协议的特点、客户端兼容性与适用网络环境。">
+  <meta name="twitter:image" content="https://sujichang.blog/images/wiki-protocols-matrix.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sujichang.blog/"},{"@type":"ListItem","position":2,"name":"知识库与百科条目","item":"https://sujichang.blog/wiki/index.html"},{"@type":"ListItem","position":3,"name":"主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2","item":"https://sujichang.blog/wiki/proxy-protocols-comparison.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2","description":"面向普通读者介绍 Shadowsocks、Trojan、VLESS 与 Hysteria2 四种常见代理协议的特点、客户端兼容性与适用网络环境。","url":"https://sujichang.blog/wiki/proxy-protocols-comparison.html","datePublished":"2026-10-25","dateModified":"2026-12-19","inLanguage":"zh-CN","articleSection":"传输协议","keywords":"Shadowsocks, Trojan, VLESS, Hysteria2, 传输协议","author":{"@type":"Organization","name":"速机场知识库编辑组","url":"https://sujichang.blog"},"publisher":{"@type":"Organization","name":"速机场知识库","url":"https://sujichang.blog"},"image":"https://sujichang.blog/images/wiki-protocols-matrix.svg"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"代理传输协议","description":"Shadowsocks 与 Trojan 生态最成熟、客户端兼容性极广；VLESS 架构轻量且扩展能力强；Hysteria2 基于 QUIC/UDP，在弱网和高丢包环境下具备更强吞吐恢复能力，但部分校园网或企业网可能对 UDP 限速。","url":"https://sujichang.blog/wiki/proxy-protocols-comparison.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"普通用户需要自己逐个切换协议吗？","acceptedAnswer":{"@type":"Answer","text":"大多数现代客户端（如 Clash Verge Rev、sing-box、Shadowrocket 等）已原生支持上述协议，通常按服务商默认下发的订阅节点即可使用，仅在特定弱网或 UDP 受限环境下才需要手动切换。"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文内容</a>
+<div class="app-shell">
+<aside class="app-sidebar" aria-label="站点侧边主导航" data-sidebar>
+  <a class="sidebar-brand" href="../index.html">
+    <span class="brand-emblem" aria-hidden="true">SJ</span>
+    <span>
+      <span class="brand-title">速机场知识库</span>
+      <span class="brand-domain">sujichang.blog</span>
+    </span>
+  </a>
+  <form class="sidebar-search" action="../search.html" method="get" role="search">
+    <label class="sr-only" for="side-search">搜索知识库</label>
+    <input id="side-search" name="q" type="search" placeholder="快速搜索百科与测评...">
+  </form>
+  <nav aria-label="栏目目录">
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">核心知识库</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../index.html">首页总览</a></li>
+        <li><a href="../wiki/index.html" aria-current="page">知识库与百科</a></li>
+        <li><a href="../recommend/index.html">首选机场推荐</a></li>
+        <li><a href="../ranking/index.html">机场排行</a></li>
+        <li><a href="../reviews/index.html">机场测评</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">教程与归档</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../tutorials/index.html">使用教程</a></li>
+        <li><a href="../blog/index.html">博客文章</a></li>
+        <li><a href="../categories/index.html">分类归档</a></li>
+        <li><a href="../search.html">站内搜索</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <p class="sidebar-group-label">站点信息</p>
+      <ul class="sidebar-nav-list">
+        <li><a href="../about.html">关于本站</a></li>
+        <li><a href="../contact.html">联系与勘误</a></li>
+        <li><a href="../privacy.html">隐私说明</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div>核验更新：2026-12-24</div>
+    <div>纯 HTML + 原生 CSS · 秒开直访</div>
+  </div>
+</aside>
+<div class="sidebar-backdrop" data-sidebar-backdrop></div>
+<div class="app-main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-trigger" aria-label="展开或收起侧边导航" aria-expanded="false" data-sidebar-toggle>☰</button>
+      <span class="topbar-crumb">知识库 › 传输协议</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-warm" data-contact-open>联络我们</button>
+      <a class="btn btn-outline" href="../search.html">站内搜索</a>
+      <a class="btn btn-primary" href="../recommend/index.html">首选机场推荐</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="stage-wrap">
+
+<nav class="breadcrumb" aria-label="面包屑导航" style="margin-bottom:0.85rem;"><ol>
+  <li><a href="../index.html">首页</a></li>
+  <li><a href="index.html">知识库与百科条目</a></li>
+  <li><span aria-current="page">主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2</span></li>
+</ol></nav>
+
+<div class="article-grid">
+  <article class="article-paper">
+    <header class="article-header">
+      <div class="feed-meta">
+        <a href="index.html" class="badge badge--accent">知识库</a>
+        <a href="../categories/basic-concepts.html" class="badge">传输协议</a>
+        <span class="badge">进阶</span>
+        
+      </div>
+      <h1>主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2</h1>
+      <div class="article-meta-bar">
+        <span>发布：<time datetime="2026-10-25">2026-10-25</time></span>
+        <span>最后更新：<time datetime="2026-12-19">2026-12-19</time></span>
+        <span>信息核验：<time datetime="2026-12-19">2026-12-19</time></span>
+      </div>
+    </header>
+
+    <section class="tldr-box" aria-label="核心摘要">
+      <p class="tldr-box__title">核心要点（快速阅读）</p>
+      <p>Shadowsocks 与 Trojan 生态最成熟、客户端兼容性极广；VLESS 架构轻量且扩展能力强；Hysteria2 基于 QUIC/UDP，在弱网和高丢包环境下具备更强吞吐恢复能力，但部分校园网或企业网可能对 UDP 限速。</p>
+    </section>
+
+    <figure class="article-cover">
+      <img src="../images/wiki-protocols-matrix.svg" alt="常见代理传输协议特性与适用环境示意图" width="800" height="450" decoding="async">
+      <figcaption>图 1：不同传输协议在底层传输方式、客户端支持与弱网表现上各有侧重</figcaption>
+    </figure>
+
+    
+
+    <div class="prose">
+      <h2 id="why">为什么需要了解传输协议</h2>
+      <p>当你在对比不同服务商或查阅<a href="../reviews/index.html">机场测评报告</a>时，常会看到 SS2022、Trojan、VLESS-Reality、Hysteria2 等缩写。它们决定了客户端与节点服务器之间封装和传输数据的方式，也会直接影响客户端兼容性与弱网体验。</p>
+
+      <h2 id="table">四种常见协议横向对比</h2>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>协议名称</th><th>传输层基础</th><th>客户端兼容性</th><th>核心优势</th><th>常见限制</th></tr></thead>
+        <tbody>
+          <tr><td>Shadowsocks (AEAD / 2022)</td><td>TCP / UDP</td><td>极广</td><td>轻量、开销低、老旧设备也流畅</td><td>高度依赖中转或专线链路质量</td></tr>
+          <tr><td>Trojan</td><td>TCP + TLS</td><td>极广</td><td>协议特征简洁、与主流客户端兼容好</td><td>依赖规范的证书与服务端配置</td></tr>
+          <tr><td>VLESS</td><td>TCP / gRPC / WS 等</td><td>广（现代内核）</td><td>无冗余加密、扩展生态丰富</td><td>极少数旧版客户端不支持新特性</td></tr>
+          <tr><td>Hysteria2</td><td>UDP (QUIC)</td><td>较广（新版内核）</td><td>弱网与高丢包环境下提速明显</td><td>部分运营商或办公网络会限制 UDP QoS</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="advice">给普通读者的选择建议</h2>
+      <ul>
+        <li><strong>追求省心兼容</strong>：优先确认客户端内核为近半年更新版本，Shadowsocks 与 Trojan 节点几乎全平台即插即用。</li>
+        <li><strong>遇到移动网络或弱网抖动</strong>：可以尝试支持 Hysteria2 或多协议并存的节点组。</li>
+        <li><strong>出现连不上或速度骤降</strong>：参考<a href="../tutorials/routing-rules-and-dns-troubleshooting.html">规则分流与 DNS 排查指南</a>检查本地客户端版本与系统时间同步。</li>
+      </ul>
+    </div>
+
+    <section style="margin-top:2rem;" aria-labelledby="article-faq-title">
+        <h2 id="article-faq-title" class="block-title" style="margin-bottom:0.85rem;">常见问题（FAQ）</h2>
+        <div class="faq-list"><details class="faq-item" open><summary>普通用户需要自己逐个切换协议吗？</summary><p>大多数现代客户端（如 Clash Verge Rev、sing-box、Shadowrocket 等）已原生支持上述协议，通常按服务商默认下发的订阅节点即可使用，仅在特定弱网或 UDP 受限环境下才需要手动切换。</p></details></div>
+      </section>
+
+    <footer class="article-footer">
+      <div class="chip-list" aria-label="文章标签">
+        <a class="chip" href="../search.html?q=Shadowsocks">#Shadowsocks</a>
+<a class="chip" href="../search.html?q=Trojan">#Trojan</a>
+<a class="chip" href="../search.html?q=VLESS">#VLESS</a>
+<a class="chip" href="../search.html?q=Hysteria2">#Hysteria2</a>
+<a class="chip" href="../search.html?q=%E4%BC%A0%E8%BE%93%E5%8D%8F%E8%AE%AE">#传输协议</a>
+      </div>
+      <p class="source-note">信息来源与维护说明：速机场知识库协议专题与客户端实测文档。若发现参数变动或表述偏差，欢迎通过<a href="../contact.html">联系与勘误页</a>反馈。</p>
+    </footer>
+
+<!-- INTERLINK_BLOCK_START -->
+<section class="interlink-strip" aria-label="站内核心栏目与热门品牌内链">
+  <p class="interlink-strip__title">站内快捷直达（热门内链导航）</p>
+  <div class="interlink-strip__links">
+    <a href="../recommend/index.html">首选机场推荐</a>
+    <a href="../ranking/index.html">16 品牌完整排行</a>
+    <a href="../reviews/breezenet.html">#1 微风网络</a>
+    <a href="../reviews/flyv.html">飞V 不限时流量包</a>
+    <a href="../reviews/ttyjsq.html">跳跳鱼不限流量永久6折</a>
+    <a href="../wiki/what-is-airport-node.html">机场节点百科</a>
+    <a href="../tutorials/index.html">30 篇客户端教程</a>
+    <a href="../blog/index.html">100 篇博客文章</a>
+    <a href="index.html">返回知识库百科列表</a>
+  </div>
+</section>
+<nav class="pager-nav" aria-label="上一篇与下一篇文章导航">
+  <a class="pager-card pager-card--prev" href="what-is-airport-node.html" rel="prev">
+    <span class="pager-label">← 上一篇（知识库百科）</span>
+    <span class="pager-title">什么是机场节点：订阅机制、倍率与常见指标全解析</span>
+  </a>
+  <a class="pager-card pager-card--next" href="transit-vs-iplc-iepl.html" rel="next">
+    <span class="pager-label">下一篇（知识库百科） →</span>
+    <span class="pager-title">直连、BGP 中转与 IPLC/IEPL 专线有什么区别</span>
+  </a>
+</nav>
+<!-- INTERLINK_BLOCK_END -->
+</article>
+
+  <aside class="rail" aria-label="本文目录与档案">
+    <nav class="rail-card" aria-label="本文目录">
+      <h2 class="rail-title">本文目录</h2>
+      <ul class="toc-list">
+        <li><a href="#why">为什么需要了解传输协议</a></li>
+<li><a href="#table">四种常见协议横向对比</a></li>
+<li><a href="#advice">给普通读者的选择建议</a></li>
+      </ul>
+    </nav>
+    <section class="rail-card">
+      <h2 class="rail-title">条目档案</h2>
+      <dl class="meta-dl">
+        <div><dt>所属栏目</dt><dd><a href="index.html">知识库与百科条目</a></dd></div>
+        <div><dt>主题分类</dt><dd><a href="../categories/basic-concepts.html">传输协议</a></dd></div>
+        <div><dt>百科词条</dt><dd>代理传输协议</dd></div>
+        
+      </dl>
+    </section>
+  </aside>
+</div>
+
+<section class="block" style="margin-top:2.25rem;" aria-labelledby="related-heading">
+  <div class="block-head"><h2 id="related-heading" class="block-title">相关条目与延伸阅读</h2></div>
+  <div class="grid-2">
+    <article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">知识库</span><span class="badge">基础概念</span></div>
+      <h3 class="card-title"><a href="../wiki/what-is-airport-node.html">什么是机场节点：订阅机制、倍率与常见指标全解析</a></h3>
+      <p class="card-desc">系统解释机场节点、订阅链接、节点倍率、延迟与丢包等基础术语，帮助新手在浏览首选机场推荐前建立清晰的判断框架。</p>
+      <div class="card-footer"><time datetime="2026-12-20">更新于 2026-12-20</time><a href="../wiki/what-is-airport-node.html">查看详情 →</a></div>
+    </div></article>
+<article class="card"><div class="card-body">
+      <div class="feed-meta"><span class="badge badge--accent">知识库</span><span class="badge">线路架构</span></div>
+      <h3 class="card-title"><a href="../wiki/transit-vs-iplc-iepl.html">直连、BGP 中转与 IPLC/IEPL 专线有什么区别</a></h3>
+      <p class="card-desc">对比公网直连、BGP 中转和 IPLC/IEPL 专线的传输路径、晚高峰稳定性与成本结构，帮助你理性评估各类机场套餐。</p>
+      <div class="card-footer"><time datetime="2026-12-21">更新于 2026-12-21</time><a href="../wiki/transit-vs-iplc-iepl.html">查看详情 →</a></div>
+    </div></article>
+  </div>
+</section>
+  </main>
+
+  <footer class="stage-footer">
+    <div class="stage-footer-inner">
+      <span>© 2026 速机场知识库 (sujichang.blog) · 机场节点知识库，内容仅供网络技术科普与理性选型参考。</span>
+      <div class="stage-footer-links">
+        <a href="../about.html">关于本站</a>
+        <a href="../contact.html">联系与勘误</a>
+        <a href="../privacy.html">隐私说明</a>
+        <a href="../sitemap.xml">站点地图</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="../js/site.js" defer></script>
+</body>
+</html>
